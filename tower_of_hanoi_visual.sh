@@ -1,4 +1,5 @@
 #!/bin/bash
+# github: codewithayuu/tower-of-hanoi
 
 A=()
 B=()
@@ -8,6 +9,7 @@ delay=0.5
 
 init_towers() {
     local n=$1
+    # ITERATION: for loop initializing tower arrays from n down to 1
     for ((i=n; i>=1; i--)); do
         A+=($i)
     done
@@ -19,6 +21,7 @@ draw_disk() {
     local padding=$(( (width - size) / 2 ))
     printf "%*s" $padding ""
     printf ""
+    # ITERATION: for loop to draw disk with '=' characters
     for ((i=0; i<size; i++)); do
         printf "="
     done
@@ -35,6 +38,7 @@ draw_towers() {
     echo "=============="
     echo ""
     
+    # ITERATION: for loop rendering tower levels from top to bottom
     for ((level=max_height-1; level>=0; level--)); do
         local a_idx=$((${#A[@]} - 1 - level))
         local b_idx=$((${#B[@]} - 1 - level))
@@ -71,6 +75,7 @@ move_disk() {
     local to=$2
     local disk
     
+    # ITERATION: case statement with array index operations
     case $from in
         "A")
             disk=${A[-1]}
@@ -98,20 +103,26 @@ move_disk() {
     draw_towers
 }
 
+# RECURSION: Core recursive algorithm implementing Tower of Hanoi logic
+# Base case: n <= 0 returns immediately
+# Recursive case: solve n-1, move disk, solve n-1 (divide and conquer)
 solve_recursive() {
     local n=$1
     local from=$2
     local to=$3
     local aux=$4
     
+    # RECURSION: Base case - stop when no disks to move
     if [ $n -le 0 ]; then
         return
     fi
     
+    # RECURSION: First recursive call - move n-1 disks from source to auxiliary
     solve_recursive $((n-1)) $from $aux $to
     
     move_disk $from $to
     
+    # RECURSION: Second recursive call - move n-1 disks from auxiliary to destination
     solve_recursive $((n-1)) $aux $to $from
 }
 
